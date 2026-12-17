@@ -12,6 +12,7 @@ import {
   buildBreadcrumbs,
   renderStreamingLinks,
   renderArticleRow,
+  renderResponsiveImgTag,
   renderLoadingSkeleton,
   renderEmptyState,
   renderErrorState,
@@ -173,7 +174,11 @@ function initDetailPage() {
       heroContainer.innerHTML = `
         ${
           backdropUrl
-            ? `<div class="detail-hero__backdrop"><img src="${escapeHtml(backdropUrl)}" alt="" aria-hidden="true" /></div>`
+            ? `<div class="detail-hero__backdrop">${renderResponsiveImgTag(backdropUrl, '', {
+                variant: 'backdrop',
+                priority: false,
+                decorative: true,
+              })}</div>`
             : ''
         }
         <div class="container">
@@ -186,7 +191,12 @@ function initDetailPage() {
             <div class="detail-poster">
               ${
                 posterUrl
-                  ? `<img src="${escapeHtml(safeUrl(posterUrl))}" alt="${title} poster" />`
+                  ? renderResponsiveImgTag(posterUrl, `${item.title} poster`, {
+                      variant: 'poster',
+                      priority: true,
+                      sizes: '(max-width: 820px) 260px, 310px',
+                      fallbackLabel: item.title || 'Poster',
+                    })
                   : `<div class="poster-card__fallback">${ICONS.film}<span>${title}</span></div>`
               }
             </div>

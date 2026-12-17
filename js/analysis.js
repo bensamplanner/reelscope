@@ -14,6 +14,7 @@ import {
   renderFeaturedAnalysis,
   renderArticleRow,
   renderLinkedTitleCard,
+  renderResponsiveImgTag,
   renderLoadingSkeleton,
   renderEmptyState,
   renderErrorState,
@@ -316,7 +317,12 @@ function initArticleReader() {
           ${
             coverUrl
               ? `<figure class="article-cover">
-                  <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(article.title)}" />
+                  ${renderResponsiveImgTag(coverUrl, article.title || 'Article cover', {
+                    variant: 'wide',
+                    priority: true,
+                    sizes: '(max-width: 900px) 100vw, 820px',
+                    fallbackLabel: article.title || 'Article cover',
+                  })}
                   ${
                     article.cover_caption
                       ? `<figcaption>${escapeHtml(article.cover_caption)}</figcaption>`

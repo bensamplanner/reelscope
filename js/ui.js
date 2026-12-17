@@ -238,24 +238,34 @@ export function renderMarkdown(markdown) {
  * Generates responsive image attributes (with TMDB width srcset optimization when applicable)
  * and keeps loading lightweight on mobile and low-end devices.
  */
-export function buildResponsiveImageAttrs(url, { variant = 'poster', priority = false } = {}) {
+export function buildResponsiveImageAttrs(
+  url,
+  { variant = 'poster', priority = false, sizes: customSizes = '' } = {}
+) {
   const cleanUrl = safeUrl(url, '');
   if (!cleanUrl || cleanUrl === '#') {
     return { src: '', srcset: '', sizes: '', loadingAttr: '' };
   }
 
+  let resolvedSrc = cleanUrl;
   let srcset = '';
   let sizes = '';
   const tmdbMatch = cleanUrl.match(/^(https:\/\/image\.tmdb\.org\/t\/p\/)(w\d+|original)(\/.+)$/);
 
   if (tmdbMatch) {
-    const [, prefix, , filePath] = tmdbMatch;
+    const [, prefix, sizeSegment, filePath] = tmdbMatch;
     if (variant === 'backdrop' || variant === 'wide') {
+      if (sizeSegment === 'original') {
+        resolvedSrc = `${prefix}w1280${filePath}`;
+      }
       srcset = `${prefix}w780${filePath} 780w, ${prefix}w1280${filePath} 1280w`;
-      sizes = '(max-width: 768px) 100vw, 1440px';
+      sizes = customSizes || '(max-width: 768px) 100vw, 1440px';
     } else {
+      if (sizeSegment === 'original') {
+        resolvedSrc = `${prefix}w500${filePath}`;
+      }
       srcset = `${prefix}w342${filePath} 342w, ${prefix}w500${filePath} 500w, ${prefix}w780${filePath} 780w`;
-      sizes = '(max-width: 640px) 46vw, (max-width: 1080px) 30vw, 290px';
+      sizes = customSizes || '(max-width: 640px) 46vw, (max-width: 1080px) 30vw, 290px';
     }
   }
 
@@ -263,7 +273,7 @@ export function buildResponsiveImageAttrs(url, { variant = 'poster', priority = 
     ? 'loading="eager" fetchpriority="high" decoding="async"'
     : 'loading="lazy" decoding="async"';
 
-  return { src: cleanUrl, srcset, sizes, loadingAttr };
+  return { src: resolvedSrc, srcset, sizes, loadingAttr };
 }
 
 /**
@@ -291,15 +301,31 @@ export function resolveArticleArtwork(article) {
   return { url: '', isPortrait: false, alt: '' };
 }
 
-function renderResponsiveImgTag(url, alt, { className = '', variant = 'poster', priority = false, fallbackLabel = '' } = {}) {
-  const { src, srcset, sizes, loadingAttr } = buildResponsiveImageAttrs(url, { variant, priority });
+export function renderResponsiveImgTag(
+  url,
+  alt,
+  {
+    className = '',
+    variant = 'poster',
+    priority = false,
+    sizes: customSizes = '',
+    fallbackLabel = '',
+    decorative = false,
+  } = {}
+) {
+  const { src, srcset, sizes, loadingAttr } = buildResponsiveImageAttrs(url, {
+    variant,
+    priority,
+    sizes: customSizes,
+  });
   if (!src) return '';
   const attrs = [
     className ? `class="${escapeHtml(className)}"` : '',
     `src="${escapeHtml(src)}"`,
     srcset ? `srcset="${escapeHtml(srcset)}"` : '',
     sizes ? `sizes="${escapeHtml(sizes)}"` : '',
-    `alt="${escapeHtml(alt)}"`,
+    `alt="${decorative ? '' : escapeHtml(alt)}"`,
+    decorative ? 'aria-hidden="true"' : '',
     loadingAttr,
     fallbackLabel ? `data-img-fallback="${escapeHtml(fallbackLabel)}"` : '',
   ]
@@ -587,7 +613,7 @@ export function buildBreadcrumbs(items = []) {
   `;
 }
 
-const PRODUCTION_ORIGIN = 'https://reelscope-459.netlify.app';
+const PRODUCTION_ORIGIN = 'https://reelscope1508.netlify.app';
 const DEFAULT_OG_IMAGE = `${PRODUCTION_ORIGIN}/images/reelscope-og.png`;
 
 function toAbsoluteSeoImage(rawUrl) {

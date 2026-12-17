@@ -1715,19 +1715,21 @@ blockquote {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  opacity: 0.92;
-  transition: opacity var(--transition);
+  opacity: 1;
+  transition: opacity var(--transition), filter var(--transition);
 }
 
 .tmdb-attribution-link:hover,
 .tmdb-attribution-link:focus-visible {
   opacity: 1;
+  filter: brightness(1.12);
 }
 
 .tmdb-attribution-logo {
   display: block;
   width: 108px;
   height: auto;
+  filter: brightness(1.1) contrast(1.05);
 }
 
 .tmdb-attribution-inline {
@@ -2363,9 +2365,16 @@ blockquote {
 }
 
 .article-cover img {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.article-cover .poster-card__fallback {
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--border-subtle);
 }
 

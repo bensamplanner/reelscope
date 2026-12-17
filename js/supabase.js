@@ -489,10 +489,13 @@ export async function fetchAnalysisList({ categorySlug = '', search = '' } = {})
         .order('sort_order', { ascending: true })
         .order('name', { ascending: true }),
       (() => {
+        const categoryJoin = categorySlug
+          ? 'categories!inner(id, name, slug)'
+          : 'categories(id, name, slug)';
         let q = client
           .from('articles')
           .select(
-            'id, title, slug, subtitle, excerpt, cover_image_url, author_name, reading_time_minutes, is_featured, published_at, created_at, category_id, categories!inner(id, name, slug)'
+            `id, title, slug, subtitle, excerpt, cover_image_url, author_name, reading_time_minutes, is_featured, published_at, created_at, category_id, ${categoryJoin}`
           )
           .eq('status', 'published');
 
