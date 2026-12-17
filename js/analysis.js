@@ -17,6 +17,7 @@ import {
   renderLoadingSkeleton,
   renderEmptyState,
   renderErrorState,
+  updateSeoMetadata,
 } from './ui.js';
 
 function initAnalysisArchive() {
@@ -263,7 +264,6 @@ function initArticleReader() {
       return;
     }
 
-    document.title = `${article.title} — ReelScope`;
     const categoryName = article.categories?.name || 'Film Analysis';
     const categorySlug = article.categories?.slug || '';
     const author = article.author_name || SITE_CONFIG.defaultAuthor;
@@ -272,6 +272,17 @@ function initArticleReader() {
       ? `${article.reading_time_minutes} min read`
       : '';
     const coverUrl = article.cover_image_url ? safeUrl(article.cover_image_url, '') : '';
+    updateSeoMetadata({
+      title: `${article.title} — ReelScope`,
+      description:
+        article.excerpt ||
+        article.subtitle ||
+        `${article.title} — Long-form ${categoryName.toLowerCase()} published by ${author} on ReelScope.`,
+      canonicalPath: `/article?slug=${encodeURIComponent(article.slug || slug)}`,
+      ogType: 'article',
+      imageUrl: coverUrl,
+      imageAlt: `${article.title} — ReelScope Analysis`,
+    });
 
     if (articleContainer) {
       articleContainer.innerHTML = `

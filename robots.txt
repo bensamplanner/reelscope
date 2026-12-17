@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /admin
+Disallow: /.netlify/
+
+Sitemap: https://reelscope-459.netlify.app/sitemap.xml

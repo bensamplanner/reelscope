@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://reelscope-459.netlify.app/</loc>
+  </url>
+  <url>
+    <loc>https://reelscope-459.netlify.app/movies</loc>
+  </url>
+  <url>
+    <loc>https://reelscope-459.netlify.app/series</loc>
+  </url>
+  <url>
+    <loc>https://reelscope-459.netlify.app/bongo-movies</loc>
+  </url>
+  <url>
+    <loc>https://reelscope-459.netlify.app/analysis</loc>
+  </url>
+  <url>
+    <loc>https://reelscope-459.netlify.app/about</loc>
+  </url>
+</urlset>

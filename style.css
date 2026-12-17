@@ -1699,6 +1699,44 @@ blockquote {
   color: var(--text-muted);
 }
 
+.footer-attribution {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  max-width: 72ch;
+}
+
+.footer-attribution p {
+  margin: 0;
+}
+
+.tmdb-attribution-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0.92;
+  transition: opacity var(--transition);
+}
+
+.tmdb-attribution-link:hover,
+.tmdb-attribution-link:focus-visible {
+  opacity: 1;
+}
+
+.tmdb-attribution-logo {
+  display: block;
+  width: 108px;
+  height: auto;
+}
+
+.tmdb-attribution-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
 .footer-social-strip {
   display: flex;
   align-items: center;

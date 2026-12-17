@@ -18,6 +18,8 @@ const ALLOWED_ROOT_FILES = [
   'article.html',
   'about.html',
   '404.html',
+  'robots.txt',
+  'sitemap.xml',
   'style.css',
   'script.js',
 ];

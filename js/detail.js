@@ -15,6 +15,7 @@ import {
   renderLoadingSkeleton,
   renderEmptyState,
   renderErrorState,
+  updateSeoMetadata,
 } from './ui.js';
 
 function initDetailPage() {
@@ -88,11 +89,23 @@ function initDetailPage() {
       return;
     }
 
-    document.title = `${item.title} — ReelScope`;
-
     const posterUrl = resolvePosterUrl(item);
     const backdropUrl = item.backdrop_url ? safeUrl(item.backdrop_url, '') : '';
     const title = escapeHtml(item.title);
+    const detailCanonicalPath =
+      effectiveType === 'series'
+        ? `/series-detail?slug=${encodeURIComponent(item.slug || slug)}`
+        : `/movie?slug=${encodeURIComponent(item.slug || slug)}${isBongo ? '&type=bongo' : ''}`;
+    updateSeoMetadata({
+      title: `${item.title} — ReelScope`,
+      description:
+        item.synopsis ||
+        `${item.title}${item.release_year ? ` (${item.release_year})` : ''} credits, streaming links, and analysis on ReelScope.`,
+      canonicalPath: detailCanonicalPath,
+      ogType: 'website',
+      imageUrl: backdropUrl || posterUrl,
+      imageAlt: `${item.title} — ReelScope`,
+    });
 
     const yearText =
       effectiveType === 'series'

@@ -586,3 +586,71 @@ export function buildBreadcrumbs(items = []) {
     </nav>
   `;
 }
+
+const PRODUCTION_ORIGIN = 'https://reelscope-459.netlify.app';
+const DEFAULT_OG_IMAGE = `${PRODUCTION_ORIGIN}/images/reelscope-og.png`;
+
+function toAbsoluteSeoImage(rawUrl) {
+  const safe = safeUrl(rawUrl, '');
+  if (!safe || safe === '#') return DEFAULT_OG_IMAGE;
+  if (safe.startsWith('http://') || safe.startsWith('https://')) return safe;
+  if (safe.startsWith('/')) return `${PRODUCTION_ORIGIN}${safe}`;
+  return DEFAULT_OG_IMAGE;
+}
+
+function upsertMetaTag(attrName, attrValue, content) {
+  if (!content || typeof document === 'undefined') return;
+  let el = document.head.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', String(content));
+}
+
+export function updateSeoMetadata({
+  title,
+  description,
+  canonicalPath,
+  ogType = 'website',
+  imageUrl,
+  imageAlt,
+} = {}) {
+  if (typeof document === 'undefined') return;
+
+  const cleanTitle = typeof title === 'string' && title.trim() ? title.trim() : document.title;
+  const cleanDescription = typeof description === 'string' ? description.trim() : '';
+  const canonicalUrl = canonicalPath
+    ? `${PRODUCTION_ORIGIN}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`
+    : `${PRODUCTION_ORIGIN}${window.location.pathname}${window.location.search}`;
+  const resolvedImage = toAbsoluteSeoImage(imageUrl);
+  const resolvedAlt =
+    typeof imageAlt === 'string' && imageAlt.trim() ? imageAlt.trim() : cleanTitle;
+
+  document.title = cleanTitle;
+
+  let canonicalLink = document.head.querySelector('link[rel="canonical"]');
+  if (!canonicalLink) {
+    canonicalLink = document.createElement('link');
+    canonicalLink.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonicalLink);
+  }
+  canonicalLink.setAttribute('href', canonicalUrl);
+
+  if (cleanDescription) {
+    upsertMetaTag('name', 'description', cleanDescription);
+    upsertMetaTag('property', 'og:description', cleanDescription);
+    upsertMetaTag('name', 'twitter:description', cleanDescription);
+  }
+
+  upsertMetaTag('property', 'og:type', ogType);
+  upsertMetaTag('property', 'og:title', cleanTitle);
+  upsertMetaTag('property', 'og:url', canonicalUrl);
+  upsertMetaTag('property', 'og:image', resolvedImage);
+  upsertMetaTag('property', 'og:image:alt', resolvedAlt);
+
+  upsertMetaTag('name', 'twitter:title', cleanTitle);
+  upsertMetaTag('name', 'twitter:image', resolvedImage);
+  upsertMetaTag('name', 'twitter:image:alt', resolvedAlt);
+}
