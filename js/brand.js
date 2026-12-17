@@ -98,18 +98,25 @@ function syncLockupElement(container, { siteName, tagline, logoUrl, isSiteHeader
       customImg.decoding = 'async';
       container.prepend(customImg);
     }
+    customImg.loading = 'eager';
+    if (isSiteHeader) {
+      customImg.fetchPriority = 'high';
+    }
     customImg.src = logoUrl;
     customImg.alt = siteName;
     customImg.onerror = () => {
       customImg.remove();
-      if (mark) mark.hidden = false;
+      container.classList.remove('has-custom-logo');
+      if (mark) mark.removeAttribute('hidden');
       if (textWrap) textWrap.hidden = false;
     };
-    if (mark) mark.hidden = true;
+    container.classList.add('has-custom-logo');
+    if (mark) mark.setAttribute('hidden', '');
     if (textWrap) textWrap.hidden = true;
   } else {
     if (customImg) customImg.remove();
-    if (mark) mark.hidden = false;
+    container.classList.remove('has-custom-logo');
+    if (mark) mark.removeAttribute('hidden');
     if (textWrap) textWrap.hidden = false;
   }
 }
@@ -141,15 +148,19 @@ export function applyBrandIdentity(rawBrand) {
         customImg.decoding = 'async';
         drawerTop.prepend(customImg);
       }
+      customImg.loading = 'eager';
       customImg.src = brand.logoUrl;
       customImg.alt = brand.siteName;
       customImg.onerror = () => {
         customImg.remove();
+        drawerTop.classList.remove('has-custom-logo');
         if (wordmark) wordmark.hidden = false;
       };
+      drawerTop.classList.add('has-custom-logo');
       if (wordmark) wordmark.hidden = true;
     } else {
       if (customImg) customImg.remove();
+      drawerTop.classList.remove('has-custom-logo');
       if (wordmark) wordmark.hidden = false;
     }
   }

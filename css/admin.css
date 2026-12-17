@@ -30,6 +30,11 @@
   margin-bottom: 1.75rem;
 }
 
+.login-logo .brand-custom-logo {
+  max-height: 76px;
+  max-width: min(100%, 280px);
+}
+
 .login-title {
   font-family: var(--font-serif);
   font-size: 2.15rem;
@@ -227,6 +232,11 @@
 .admin-sidebar__brand {
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-sidebar .brand-custom-logo {
+  max-height: 68px;
+  max-width: 100%;
 }
 
 .admin-nav {
@@ -798,7 +808,7 @@
 }
 
 .brand-preview-stage {
-  min-height: 112px;
+  min-height: 136px;
   padding: 1.25rem;
   display: flex;
   align-items: center;
@@ -816,11 +826,12 @@
 }
 
 .brand-preview-img {
-  max-height: 60px;
-  max-width: min(100%, 260px);
+  max-height: 92px;
+  max-width: min(100%, 320px);
   width: auto;
   height: auto;
   object-fit: contain;
+  object-position: center;
 }
 
 .brand-favicon-row {

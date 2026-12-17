@@ -37,7 +37,7 @@
   --container-max: 1320px;
   --gutter: clamp(1.25rem, 3.5vw, 3rem);
   --section-py: clamp(4rem, 7vw, 6.5rem);
-  --nav-height: 78px;
+  --nav-height: 98px;
 
   /* Radii & Motion */
   --radius-xs: 2px;
@@ -330,30 +330,54 @@ blockquote {
   color: var(--accent-gold);
 }
 
+.brand-lockup.has-custom-logo,
+.login-logo.has-custom-logo {
+  gap: 0;
+}
+
+.brand-lockup.has-custom-logo .brand-mark,
+.brand-lockup.has-custom-logo .brand-text,
+.login-logo.has-custom-logo .brand-mark,
+.login-logo.has-custom-logo .brand-text,
+.mobile-drawer__top.has-custom-logo .brand-wordmark {
+  display: none !important;
+}
+
 .brand-custom-logo {
   display: block;
   width: auto;
   height: auto;
-  max-height: 40px;
-  max-width: 190px;
+  max-height: 82px;
+  max-width: clamp(200px, 24vw, 310px);
   object-fit: contain;
+  object-position: left center;
   background: transparent;
 }
 
 .brand-custom-logo--drawer {
-  max-height: 32px;
-  max-width: 155px;
+  max-height: 64px;
+  max-width: min(74%, 230px);
 }
 
 .site-footer .brand-custom-logo {
-  max-height: 44px;
-  max-width: 210px;
+  max-height: 96px;
+  max-width: min(100%, 340px);
 }
 
 @media (max-width: 640px) {
   .brand-custom-logo {
-    max-height: 32px;
-    max-width: 145px;
+    max-height: 66px;
+    max-width: min(72vw, 240px);
+  }
+
+  .brand-custom-logo--drawer {
+    max-height: 64px;
+    max-width: min(74%, 230px);
+  }
+
+  .site-footer .brand-custom-logo {
+    max-height: 82px;
+    max-width: min(85vw, 270px);
   }
 }
 
@@ -1851,7 +1875,7 @@ blockquote {
 
 @media (max-width: 640px) {
   :root {
-    --nav-height: 68px;
+    --nav-height: 82px;
   }
 
   .section-header {
