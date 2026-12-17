@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <radialGradient id="projectorFalloff" cx="68%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#1D1A14" stop-opacity="0.95" />
+      <stop offset="48%" stop-color="#111114" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#070708" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="goldWarmth" cx="68%" cy="42%" r="36%">
+      <stop offset="0%" stop-color="#C9A45C" stop-opacity="0.11" />
+      <stop offset="65%" stop-color="#C9A45C" stop-opacity="0.025" />
+      <stop offset="100%" stop-color="#C9A45C" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="vignetteBottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#080809" stop-opacity="0.35" />
+      <stop offset="60%" stop-color="#080809" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#080809" stop-opacity="0.95" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#projectorFalloff)" />
+  <rect width="1920" height="1080" fill="url(#goldWarmth)" />
+
+  <!-- Subtle optical cinema lens rings & anamorphic framing guides -->
+  <g transform="translate(1310, 455)" opacity="0.55">
+    <circle r="410" stroke="#F3EFE8" stroke-opacity="0.05" stroke-width="1" />
+    <circle r="325" stroke="#C9A45C" stroke-opacity="0.12" stroke-width="1" />
+    <circle r="245" stroke="#F3EFE8" stroke-opacity="0.05" stroke-width="1" stroke-dasharray="4 10" />
+    <circle r="158" stroke="#C9A45C" stroke-opacity="0.18" stroke-width="1.2" />
+    <!-- Aperture blades -->
+    <line x1="0" y1="-325" x2="72" y2="-158" stroke="#C9A45C" stroke-opacity="0.14" stroke-width="1" />
+    <line x1="281" y1="-162" x2="108" y2="-115" stroke="#C9A45C" stroke-opacity="0.14" stroke-width="1" />
+    <line x1="281" y1="162" x2="108" y2="115" stroke="#C9A45C" stroke-opacity="0.14" stroke-width="1" />
+    <line x1="0" y1="325" x2="-72" y2="158" stroke="#C9A45C" stroke-opacity="0.14" stroke-width="1" />
+    <line x1="-281" y1="162" x2="-108" y2="115" stroke="#C9A45C" stroke-opacity="0.14" stroke-width="1" />
+    <line x1="-281" y1="-162" x2="-108" y2="-115" stroke="#C9A45C" stroke-opacity="0.14" stroke-width="1" />
+    <!-- Crosshair & gate -->
+    <rect x="-106" y="-60" width="212" height="120" stroke="#F3EFE8" stroke-opacity="0.12" stroke-width="1" />
+    <line x1="-26" y1="0" x2="26" y2="0" stroke="#C9A45C" stroke-opacity="0.3" stroke-width="1" />
+    <line x1="0" y1="-26" x2="0" y2="26" stroke="#C9A45C" stroke-opacity="0.3" stroke-width="1" />
+  </g>
+
+  <!-- 2.39:1 cinema frame crop marks -->
+  <g stroke="#C9A45C" stroke-opacity="0.2" stroke-width="1">
+    <path d="M96 144V112H128" />
+    <path d="M1824 144V112H1792" />
+    <path d="M96 936V968H128" />
+    <path d="M1824 936V968H1792" />
+  </g>
+
+  <!-- Subtle horizontal aspect rule -->
+  <line x1="96" y1="968" x2="1824" y2="968" stroke="#F3EFE8" stroke-opacity="0.045" stroke-width="1" />
+  <rect width="1920" height="1080" fill="url(#vignetteBottom)" />
+</svg>

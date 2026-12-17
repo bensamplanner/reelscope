@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Sign In — ReelScope Studio</title>
+    <meta name="theme-color" content="#080809" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body>
+    <main class="admin-login-page" data-admin-login-page>
+      <section class="login-card" aria-labelledby="admin-login-heading">
+        <div class="login-logo">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.5" stroke="#C9A45C" stroke-width="1.4" />
+            <circle cx="20" cy="20" r="12.5" stroke="#F3EFE8" stroke-opacity="0.24" stroke-width="0.85" />
+            <path d="M20 1.5L24.4 11.8" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M36 10.7L26.6 16.9" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M36 29.3L25.8 24.3" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M20 38.5L15.6 28.2" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M4 29.3L13.4 23.1" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M4 10.7L14.2 15.7" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+            <rect x="11.5" y="14.5" width="17" height="11" rx="0.8" stroke="#F3EFE8" stroke-width="1.25" />
+            <circle cx="20" cy="20" r="1.8" fill="#C9A45C" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-wordmark">REELSCOPE</span>
+            <span class="brand-sub">Editorial Studio</span>
+          </span>
+        </div>
+
+        <h1 id="admin-login-heading" class="login-title">Administrator Access</h1>
+        <p class="login-subtitle">
+          Private editorial workspace. Authorized ReelScope administrators only.
+        </p>
+
+        <div id="admin-login-status" class="alert alert--info" role="status" hidden></div>
+
+        <form id="admin-login-form" class="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="admin-email">Email Address</label>
+            <input
+              id="admin-email"
+              name="email"
+              class="form-input"
+              type="email"
+              autocomplete="email"
+              placeholder="admin@example.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="admin-password">Password</label>
+            <input
+              id="admin-password"
+              name="password"
+              class="form-input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter administrator password"
+              required
+            />
+          </div>
+
+          <button id="admin-login-submit" type="submit" class="btn btn--gold">
+            Sign In to Studio
+          </button>
+        </form>
+
+        <div class="login-footer">
+          <span>Accounts provisioned via Supabase only.</span>
+          <a href="/">Return to Site</a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Dashboard — ReelScope Studio</title>
+    <meta name="theme-color" content="#080809" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body>
+    <!-- Fail-closed auth verification gate; shell stays hidden until admin JWT + admin_users pass -->
+    <div id="admin-auth-gate" class="admin-auth-gate" role="status" aria-live="polite">
+      <div class="admin-spinner" aria-hidden="true"></div>
+      <p>Verifying ReelScope administrator credentials...</p>
+    </div>
+
+    <div id="admin-app-shell" class="admin-shell" hidden>
+      <aside id="admin-sidebar" class="admin-sidebar" aria-label="Studio navigation">
+        <div>
+          <div class="admin-sidebar__brand">
+            <a class="brand-lockup" href="/" target="_blank" rel="noopener noreferrer">
+              <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="20" cy="20" r="18.5" stroke="#C9A45C" stroke-width="1.4" />
+                <circle cx="20" cy="20" r="12.5" stroke="#F3EFE8" stroke-opacity="0.24" stroke-width="0.85" />
+                <path d="M20 1.5L24.4 11.8" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+                <path d="M36 10.7L26.6 16.9" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+                <path d="M36 29.3L25.8 24.3" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+                <path d="M20 38.5L15.6 28.2" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+                <path d="M4 29.3L13.4 23.1" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+                <path d="M4 10.7L14.2 15.7" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+                <rect x="11.5" y="14.5" width="17" height="11" rx="0.8" stroke="#F3EFE8" stroke-width="1.25" />
+                <circle cx="20" cy="20" r="1.8" fill="#C9A45C" />
+              </svg>
+              <span class="brand-text">
+                <span class="brand-wordmark">REELSCOPE</span>
+                <span class="brand-sub">Admin Studio</span>
+              </span>
+            </a>
+          </div>
+
+          <nav class="admin-nav" aria-label="Dashboard sections">
+            <button type="button" class="admin-nav__btn is-active" data-admin-tab="overview">
+              <span>Overview</span>
+            </button>
+            <button type="button" class="admin-nav__btn" data-admin-tab="movies">
+              <span>Movies</span>
+              <span id="count-movies" class="admin-nav__count">0</span>
+            </button>
+            <button type="button" class="admin-nav__btn" data-admin-tab="series">
+              <span>Series</span>
+              <span id="count-series" class="admin-nav__count">0</span>
+            </button>
+            <button type="button" class="admin-nav__btn" data-admin-tab="bongo">
+              <span>Bongo Movies</span>
+              <span id="count-bongo" class="admin-nav__count">0</span>
+            </button>
+            <button type="button" class="admin-nav__btn" data-admin-tab="articles">
+              <span>Analysis Articles</span>
+              <span id="count-articles" class="admin-nav__count">0</span>
+            </button>
+            <button type="button" class="admin-nav__btn" data-admin-tab="featured">
+              <span>Featured &amp; Trending</span>
+            </button>
+            <button type="button" class="admin-nav__btn" data-admin-tab="homepage">
+              <span>Homepage Content</span>
+            </button>
+            <button type="button" class="admin-nav__btn" data-admin-tab="brand">
+              <span>Brand Identity</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="admin-sidebar__footer">
+          <div id="admin-user-email" class="admin-user-pill">Administrator</div>
+          <a class="btn btn--outline btn--sm" href="/" target="_blank" rel="noopener noreferrer">
+            View Public Site
+          </a>
+          <button id="admin-sign-out-btn" type="button" class="btn btn--outline btn--sm">
+            Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div class="admin-topbar__left">
+            <button id="admin-sidebar-toggle" type="button" class="admin-sidebar-toggle" aria-label="Toggle studio menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+            </button>
+            <h1 id="admin-panel-title" class="admin-topbar__title">Studio Overview</h1>
+          </div>
+          <div class="admin-topbar__actions">
+            <button id="admin-refresh-btn" type="button" class="btn btn--outline btn--sm">Refresh Data</button>
+            <button id="admin-topbar-new-btn" type="button" class="btn btn--gold btn--sm">+ Add Movie</button>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <!-- 1. OVERVIEW PANEL -->
+          <section id="panel-overview" class="admin-panel" data-panel="overview">
+            <div id="overview-stats" class="stat-grid"></div>
+            <div class="settings-grid">
+              <div class="settings-card">
+                <h2 class="settings-card__title">Quick Actions</h2>
+                <p class="form-hint">
+                  Add titles directly or import verified metadata from TMDB and override posters with local uploads.
+                </p>
+                <div class="row-actions">
+                  <button type="button" class="btn btn--gold btn--sm" data-quick-action="movie">+ New Movie</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-quick-action="series">+ New Series</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-quick-action="bongo">+ New Bongo Movie</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-quick-action="article">+ Write Analysis</button>
+                </div>
+              </div>
+              <div class="settings-card">
+                <h2 class="settings-card__title">Editorial Reminders</h2>
+                <p class="form-hint">
+                  Only records set to <strong>Published</strong> are visible to public visitors. Drafts remain strictly private inside this Admin Studio via Supabase Row Level Security.
+                </p>
+                <p class="form-hint">
+                  TMDB attribution: This product uses the TMDB API but is not endorsed or certified by TMDB.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. MOVIES PANEL -->
+          <section id="panel-movies" class="admin-panel" data-panel="movies" hidden>
+            <div class="panel-toolbar">
+              <div class="panel-toolbar__filters">
+                <input id="movies-search" class="form-input" type="search" placeholder="Filter movies..." />
+                <select id="movies-status-filter" class="form-select">
+                  <option value="">All Statuses</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                </select>
+              </div>
+              <button id="add-movie-btn" type="button" class="btn btn--gold">+ Add Movie</button>
+            </div>
+            <div id="movies-table-container"></div>
+          </section>
+
+          <!-- 3. SERIES PANEL -->
+          <section id="panel-series" class="admin-panel" data-panel="series" hidden>
+            <div class="panel-toolbar">
+              <div class="panel-toolbar__filters">
+                <input id="series-search" class="form-input" type="search" placeholder="Filter series..." />
+                <select id="series-status-filter" class="form-select">
+                  <option value="">All Statuses</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                </select>
+              </div>
+              <button id="add-series-btn" type="button" class="btn btn--gold">+ Add Series</button>
+            </div>
+            <div id="series-table-container"></div>
+          </section>
+
+          <!-- 4. BONGO MOVIES PANEL -->
+          <section id="panel-bongo" class="admin-panel" data-panel="bongo" hidden>
+            <div class="panel-toolbar">
+              <div class="panel-toolbar__filters">
+                <input id="bongo-search" class="form-input" type="search" placeholder="Filter Bongo Movies..." />
+                <select id="bongo-status-filter" class="form-select">
+                  <option value="">All Statuses</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                </select>
+              </div>
+              <button id="add-bongo-btn" type="button" class="btn btn--gold">+ Add Bongo Movie</button>
+            </div>
+            <div id="bongo-table-container"></div>
+          </section>
+
+          <!-- 5. ANALYSIS ARTICLES PANEL -->
+          <section id="panel-articles" class="admin-panel" data-panel="articles" hidden>
+            <div class="panel-toolbar">
+              <div class="panel-toolbar__filters">
+                <input id="articles-search" class="form-input" type="search" placeholder="Filter analysis articles..." />
+                <select id="articles-status-filter" class="form-select">
+                  <option value="">All Statuses</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                </select>
+              </div>
+              <button id="add-article-btn" type="button" class="btn btn--gold">+ Write Analysis</button>
+            </div>
+            <div id="articles-table-container"></div>
+          </section>
+
+          <!-- 6. FEATURED & TRENDING CURATION PANEL -->
+          <section id="panel-featured" class="admin-panel" data-panel="featured" hidden>
+            <div id="featured-curation-container"></div>
+          </section>
+
+          <!-- 7. HOMEPAGE CONTENT PANEL -->
+          <section id="panel-homepage" class="admin-panel" data-panel="homepage" hidden>
+            <div class="settings-grid">
+              <form id="hero-slot-form" class="settings-card">
+                <h2 class="settings-card__title">Homepage Hero Spotlight</h2>
+                <p class="form-hint">
+                  Override the hero spotlight title, subtitle, wide backdrop image, and CTA link, or select a published movie below. Leave blank or deactivate to fall back to the latest featured movie or default ReelScope masthead.
+                </p>
+                <input id="hero-slot-target-id" type="hidden" value="" />
+                <div class="form-group">
+                  <label class="form-label" for="hero-quick-movie">Select Featured Hero Movie</label>
+                  <select id="hero-quick-movie" class="form-select">
+                    <option value="">Select a movie to copy details...</option>
+                  </select>
+                  <span id="hero-slot-meta-note" class="form-hint"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hero-slot-title">Spotlight Title</label>
+                  <input id="hero-slot-title" class="form-input" type="text" placeholder="e.g., Featured film title" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hero-slot-subtitle">Spotlight Description</label>
+                  <textarea id="hero-slot-subtitle" class="form-textarea" placeholder="Concise editorial note shown on the hero spotlight..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hero-slot-media">Hero Backdrop URL (Wide 16:9)</label>
+                  <input id="hero-slot-media" class="form-input" type="url" placeholder="https://..." />
+                  <div class="upload-box" style="margin-top: 0.45rem;">
+                    <img id="hero-slot-preview" class="hero-preview-frame" src="" alt="Hero backdrop preview" hidden />
+                    <div class="upload-actions">
+                      <input id="hero-slot-upload" type="file" accept="image/jpeg,image/png,image/webp,image/avif" />
+                      <span class="form-hint">Upload custom wide hero image to Supabase Storage (max 5MB)</span>
+                      <button id="hero-slot-remove-image" type="button" class="btn btn--outline btn--danger btn--sm">Remove Hero Image</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="admin-form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="hero-slot-cta-label">CTA Label</label>
+                    <input id="hero-slot-cta-label" class="form-input" type="text" placeholder="Explore Featured Film" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="hero-slot-cta-url">CTA Link</label>
+                    <input id="hero-slot-cta-url" class="form-input" type="text" placeholder="/movie?slug=..." />
+                  </div>
+                </div>
+                <label class="form-check">
+                  <input id="hero-slot-active" type="checkbox" checked />
+                  <span>Active on Homepage</span>
+                </label>
+                <button type="submit" class="btn btn--gold">Save Hero Settings</button>
+              </form>
+
+              <form id="youtube-slot-form" class="settings-card">
+                <h2 class="settings-card__title">Homepage YouTube Screening Room</h2>
+                <p class="form-hint">
+                  Paste an official ReelScope YouTube video URL to embed it in the homepage screening room. Leave blank or uncheck Active to keep the reserved channel frame.
+                </p>
+                <div class="form-group">
+                  <label class="form-label" for="yt-slot-title">Video Essay Title</label>
+                  <input id="yt-slot-title" class="form-input" type="text" placeholder="e.g., ReelScope Video Essay" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="yt-slot-url">Official YouTube Video URL</label>
+                  <input id="yt-slot-url" class="form-input" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+                </div>
+                <label class="form-check">
+                  <input id="yt-slot-active" type="checkbox" />
+                  <span>Display Embedded Video on Homepage</span>
+                </label>
+                <button type="submit" class="btn btn--gold">Save YouTube Settings</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- 8. BRAND IDENTITY MANAGEMENT PANEL -->
+          <section id="panel-brand" class="admin-panel" data-panel="brand" hidden>
+            <div id="brand-migration-notice" class="alert alert--info" style="margin-top: 0; margin-bottom: 1.5rem;" hidden>
+              Run <code>supabase/migrations/brand_identity.sql</code> in your Supabase SQL Editor to enable Brand Identity storage and persistence.
+            </div>
+
+            <form id="brand-identity-form" class="settings-grid">
+              <!-- Card 1: Primary Logo & Favicon -->
+              <div class="settings-card">
+                <h2 class="settings-card__title">Logo &amp; Favicon</h2>
+                <p class="form-hint">
+                  Upload a PNG, JPEG, or WebP primary logo (transparent PNG or WebP recommended). Changes are previewed below and saved to <code>reelscope-media/brand/</code> only when you click Save Brand Identity.
+                </p>
+
+                <div class="form-group">
+                  <div class="brand-field-head">
+                    <label class="form-label" for="brand-logo-file">Primary Website Logo</label>
+                    <span id="brand-logo-status" class="status-badge status-badge--draft">Default Logo</span>
+                  </div>
+                  <div class="brand-preview-stage">
+                    <img
+                      id="brand-logo-preview"
+                      class="brand-preview-img"
+                      src="/assets/icons/reelscope-logo.svg"
+                      alt="Primary website logo preview"
+                    />
+                  </div>
+                  <div class="upload-box" style="margin-top: 0.65rem;">
+                    <div class="upload-actions">
+                      <input
+                        id="brand-logo-file"
+                        type="file"
+                        accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+                      />
+                      <span class="form-hint">Supports PNG, JPEG, or WebP (max 2 MB; transparent PNG/WebP recommended).</span>
+                    </div>
+                    <button id="brand-restore-logo-btn" type="button" class="btn btn--outline btn--sm">
+                      Restore Default Logo
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group" style="padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
+                  <div class="brand-field-head">
+                    <label class="form-label" for="brand-favicon-file">Browser Favicon</label>
+                    <span id="brand-favicon-status" class="status-badge status-badge--draft">Default Favicon</span>
+                  </div>
+                  <div class="brand-favicon-row">
+                    <div class="brand-favicon-stage">
+                      <img
+                        id="brand-favicon-preview"
+                        class="brand-favicon-img"
+                        src="/assets/icons/favicon.svg"
+                        alt="Favicon preview"
+                      />
+                    </div>
+                    <div class="upload-actions" style="flex: 1;">
+                      <input
+                        id="brand-favicon-file"
+                        type="file"
+                        accept=".png,.jpg,.jpeg,.webp,.ico,image/png,image/jpeg,image/webp,image/x-icon,image/vnd.microsoft.icon"
+                      />
+                      <span class="form-hint">Square PNG, JPEG, WebP, or ICO (max 1 MB).</span>
+                      <button id="brand-restore-favicon-btn" type="button" class="btn btn--outline btn--sm">
+                        Restore Default Favicon
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2: Website Name, Tagline & Live Header Preview -->
+              <div class="settings-card">
+                <h2 class="settings-card__title">Brand Settings &amp; Live Header Preview</h2>
+                <p class="form-hint">
+                  Control the website name and tagline displayed across the header, mobile navigation drawer, hero, and footer while preserving the obsidian &amp; gold visual identity.
+                </p>
+
+                <div class="form-group">
+                  <label class="form-label" for="brand-site-name">Website Name *</label>
+                  <input
+                    id="brand-site-name"
+                    class="form-input"
+                    type="text"
+                    maxlength="60"
+                    value="REELSCOPE"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="brand-tagline">Brand Tagline *</label>
+                  <input
+                    id="brand-tagline"
+                    class="form-input"
+                    type="text"
+                    maxlength="120"
+                    value="SEE BEYOND THE SCREEN."
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <span class="form-label">Live Header Preview</span>
+                  <div id="brand-live-header" class="brand-live-header">
+                    <div id="brand-live-logo-slot" class="brand-live-logo-slot">
+                      <img
+                        id="brand-live-logo-img"
+                        class="brand-custom-logo"
+                        src="/assets/icons/reelscope-logo.svg"
+                        alt="ReelScope header preview"
+                        hidden
+                      />
+                      <div id="brand-live-default-lockup" class="brand-lockup">
+                        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                          <circle cx="20" cy="20" r="18.5" stroke="#C9A45C" stroke-width="1.4" />
+                          <circle cx="20" cy="20" r="12.5" stroke="#F3EFE8" stroke-opacity="0.24" stroke-width="0.85" />
+                          <path d="M20 1.5L24.4 11.8" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+                          <path d="M36 10.7L26.6 16.9" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+                          <path d="M36 29.3L25.8 24.3" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+                          <path d="M20 38.5L15.6 28.2" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+                          <path d="M4 29.3L13.4 23.1" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+                          <path d="M4 10.7L14.2 15.7" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round" />
+                          <rect x="11.5" y="14.5" width="17" height="11" rx="0.8" stroke="#F3EFE8" stroke-width="1.25" />
+                          <circle cx="20" cy="20" r="1.8" fill="#C9A45C" />
+                        </svg>
+                        <span class="brand-text">
+                          <span id="brand-live-name" class="brand-wordmark">REELSCOPE</span>
+                          <span id="brand-live-tagline" class="brand-sub">SEE BEYOND THE SCREEN.</span>
+                        </span>
+                      </div>
+                    </div>
+                    <span class="brand-live-nav-hint">HOME &middot; MOVIES &middot; SERIES &middot; BONGO &middot; ANALYSIS</span>
+                  </div>
+                </div>
+
+                <div class="row-actions" style="margin-top: auto; padding-top: 0.75rem;">
+                  <button id="brand-save-btn" type="submit" class="btn btn--gold">
+                    Save Brand Identity
+                  </button>
+                  <button id="brand-discard-btn" type="button" class="btn btn--outline">
+                    Discard Unsaved Changes
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- REUSABLE EDITOR MODAL -->
+    <div id="admin-modal-backdrop" class="admin-modal-backdrop" hidden>
+      <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+        <div class="admin-modal__header">
+          <h2 id="admin-modal-title" class="admin-modal__title">Editor</h2>
+          <button id="admin-modal-close" type="button" class="drawer-close" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <div id="admin-modal-body" class="admin-modal__body"></div>
+      </div>
+    </div>
+
+    <!-- CONFIRM DELETE MODAL -->
+    <div id="confirm-modal-backdrop" class="admin-modal-backdrop" hidden>
+      <div class="admin-modal admin-modal--narrow" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="admin-modal__header">
+          <h2 id="confirm-modal-title" class="admin-modal__title">Confirm Deletion</h2>
+        </div>
+        <div class="admin-modal__body">
+          <p id="confirm-modal-message" class="form-hint" style="font-size: 0.94rem; color: var(--text-primary);"></p>
+        </div>
+        <div class="admin-modal__footer">
+          <button id="confirm-modal-cancel" type="button" class="btn btn--outline btn--sm">Cancel</button>
+          <button id="confirm-modal-confirm" type="button" class="btn btn--outline btn--danger btn--sm">Delete Permanently</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="admin-toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Netlify local state
+.netlify/
+
+# Dependencies (if ever installed for local CLI/testing)
+node_modules/
+
+# Build output
+dist/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
